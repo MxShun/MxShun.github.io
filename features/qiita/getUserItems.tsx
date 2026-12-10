@@ -9,20 +9,26 @@ type QiitaPost = {
   createdAt: string;
 };
 
+type QiitaApiItem = {
+  title: string;
+  url: string;
+  created_at: string;
+};
+
 export const getQiitaPosts = async () => {
-  const items = await (
+  const items = (await (
     await fetch(`${endpointBase}/users/${userId}/items?per_page=100`, {
       cache: "no-store",
     })
-  ).json();
+  ).json()) as QiitaApiItem[];
 
   return (await Promise.all(
-    items.map(async (item: QiitaPost) => {
+    items.map(async (item: QiitaApiItem) => {
       return {
         title: item.title,
         url: item.url,
         thumbnailUrl: await getThumbnailUrl(item.url),
-        createdAt: formatDate(item.createdAt),
+        createdAt: formatDate(item.created_at),
       };
     }),
   )) as QiitaPost[];
