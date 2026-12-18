@@ -21,6 +21,19 @@ export default async function Posts() {
           </div>
           <div className="flex flex-wrap sm:-m-4 -mx-4 md:space-y-0 space-y-6">
             <Element
+              title="Master Data as a Service「SOCv2」が2026年に届けられるようになった4つの価値"
+              description="2026年12月18日投稿"
+              thumbnail={
+                <Image
+                  src="https://cdn-ak.f.st-hatena.com/images/fotolife/s/sansantech/20261218/20261218110016.png"
+                  alt="ad2026#18"
+                  width={300}
+                  height={168}
+                />
+              }
+              link="https://buildersbox.corp-sansan.com/entry/2026/12/18/110000"
+            />
+            <Element
               title="複雑さに立ち向かう軽量Spec駆動開発"
               description="2026年3月25日投稿"
               thumbnail={
@@ -187,7 +200,14 @@ export default async function Posts() {
                 key={index} // NOTE: コンポーネント内でリストコンポーネントをレンダリングする場合に必要
                 title={post.title}
                 description={`${post.createdAt}投稿`}
-                thumbnail={<Image src={post.thumbnailUrl} alt={post.title} width={320} height={168} />}
+                thumbnail={
+                  <Image
+                    src={post.thumbnailUrl}
+                    alt={post.title}
+                    width={320}
+                    height={168}
+                  />
+                }
                 link={post.url}
               />
             ))}
